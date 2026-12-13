@@ -1,0 +1,25 @@
+name: Build zh-CN APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build debug APK
+        run: make tailscale-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tailscale-zh-debug-apk
+          path: tailscale-debug.apk
